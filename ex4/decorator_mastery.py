@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 13:57:24 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:31:18 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:32:46 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -183,6 +183,7 @@ def main():
 
     print(guild.cast_spell("Lightning", 15))
     print(guild.cast_spell("Spark", 5))
+    print()
 
 
 if __name__ == "__main__":
