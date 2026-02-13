@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 10:27:57 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 11:40:57 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 11:42:48 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -15,6 +15,7 @@ from typing import Callable, Dict, Any
 
 def mage_counter() -> Callable:
     count = 0
+
     def wrapper():
         nonlocal count
         count += 1
@@ -24,6 +25,7 @@ def mage_counter() -> Callable:
 
 def spell_accumulator(initial_power: int) -> Callable:
     total_power = initial_power
+
     def wrapper(amount_to_add: int) -> int:
         nonlocal total_power
         total_power += amount_to_add
@@ -32,15 +34,16 @@ def spell_accumulator(initial_power: int) -> Callable:
 
 
 def enchantment_factory(enchantment_type: str) -> Callable:
+
     def wrapper(item_name: str) -> str:
         res = enchantment_type + " " + item_name
         return res
     return wrapper
-        
 
 
 def memory_vault() -> Dict[str, Callable]:
     saved_memories = {}
+
     def store(key: str, value: Any):
         saved_memories[key] = value
 
@@ -54,20 +57,20 @@ def memory_vault() -> Dict[str, Callable]:
 
 def main():
     print("\nTesting mage counter...")
-    counter = mage_counter()   
+    counter = mage_counter()
     print(f"Call 1: {counter()}")
     print(f"Call 2: {counter()}")
     print(f"Call 3: {counter()}")
-    
+
     counter_b = mage_counter()
     print(f"\nNew counter call 1: {counter_b()}")
 
     print("\nTesting spell accumulator...")
-    counter = spell_accumulator(10)   
+    counter = spell_accumulator(10)
     print(f"Call 1: {counter(10)}")
     print(f"Call 2: {counter(20)}")
     print(f"Call 3: {counter(30)}")
-    
+
     print("\nTesting enchantment factory...")
     fire = enchantment_factory("Flaming")
     ice = enchantment_factory("Frozen")
@@ -86,7 +89,7 @@ def main():
     print(f"Recall location: {recall_fn('spell_location')}")
     print(f"Recall map: {recall_fn('map')}")
     print()
-    
+
 
 if __name__ == "__main__":
     main()
