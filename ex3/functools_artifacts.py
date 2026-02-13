@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 11:44:23 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:24:05 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:30:08 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -16,6 +16,17 @@ import operator
 
 
 def spell_reducer(spells: List[int], operation: str) -> int:
+    """
+    Reduces a list of spell power values into a single
+    value based on an operation.
+
+    Args:
+        spells: List of integer power values.
+        operation: The operation to perform ('add', 'multiply', 'max', 'min').
+
+    Returns:
+        The result of the reduction, or 0 if operation is invalid.
+    """
     ops: Dict[str, Callable[[int, int], int]] = {
         "add": operator.add,
         "multiply": operator.mul,
@@ -31,7 +42,17 @@ def spell_reducer(spells: List[int], operation: str) -> int:
     return functools.reduce(selected_op, spells)
 
 
-def partial_enchanter(base_enchantment: Callable) -> Dict[str, Callable]:
+def partial_enchanter(base_enchantment: Callable[..., str]
+                      ) -> Dict[str, Callable[..., str]]:
+    """
+    Creates pre-configured spell functions using partial application.
+
+    Args:
+        base_enchantment: The base function to create partials from.
+
+    Returns:
+        A dictionary of specialized enchantment functions.
+    """
     fire_spell = functools.partial(base_enchantment, power=50, element="Fire")
     ice_spell = functools.partial(base_enchantment, power=50, element="Ice")
     lightning_spell = functools.partial(base_enchantment, power=50,
@@ -46,6 +67,15 @@ def partial_enchanter(base_enchantment: Callable) -> Dict[str, Callable]:
 
 @functools.lru_cache(maxsize=None)
 def memoized_fibonacci(n: int) -> int:
+    """
+    Calculates the nth Fibonacci number efficiently using memoization.
+
+    Args:
+        n: The position in the Fibonacci sequence.
+
+    Returns:
+        The Fibonacci number at position n.
+    """
     if n <= 0:
         return 0
     if n == 1:
@@ -53,22 +83,28 @@ def memoized_fibonacci(n: int) -> int:
     return memoized_fibonacci(n - 1) + memoized_fibonacci(n - 2)
 
 
-def spell_dispatcher() -> Callable:
+def spell_dispatcher() -> Callable[[Any], str]:
+    """
+    Creates a single-dispatch function to handle spells of different
+    types (int, str, list).
 
+    Returns:
+        The dispatching function.
+    """
     @functools.singledispatch
-    def cast(arg: Any):
+    def cast(arg: Any) -> str:
         return f"Unknown spell type: {type(arg)}"
 
     @cast.register(int)
-    def _(damage: int):
+    def _(damage: int) -> str:
         return f"Dealing {damage} damage"
 
     @cast.register(str)
-    def _(enchantment: str):
+    def _(enchantment: str) -> str:
         return f"Casting enchantment: {enchantment}"
 
     @cast.register(list)
-    def _(spells: List):
+    def _(spells: List[Any]) -> str:
         return (f"Multi-casting {len(spells)} spells: "
                 f"{', '.join(map(str, spells))}")
 

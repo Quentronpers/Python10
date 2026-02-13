@@ -6,24 +6,39 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 10:27:57 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 11:42:48 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:28:15 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from typing import Callable, Dict, Any
 
 
-def mage_counter() -> Callable:
+def mage_counter() -> Callable[[], int]:
+    """
+    Creates a counter closure to track the number of mage invocations.
+
+    Returns:
+        A function that increments and returns the count when called.
+    """
     count = 0
 
-    def wrapper():
+    def wrapper() -> int:
         nonlocal count
         count += 1
         return count
     return wrapper
 
 
-def spell_accumulator(initial_power: int) -> Callable:
+def spell_accumulator(initial_power: int) -> Callable[[int], int]:
+    """
+    Creates an accumulator closure to track total spell power.
+
+    Args:
+        initial_power: The starting power value.
+
+    Returns:
+        A function that adds to the total power and returns the new total.
+    """
     total_power = initial_power
 
     def wrapper(amount_to_add: int) -> int:
@@ -33,18 +48,32 @@ def spell_accumulator(initial_power: int) -> Callable:
     return wrapper
 
 
-def enchantment_factory(enchantment_type: str) -> Callable:
+def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
+    """
+    Creates a factory for applying a specific enchantment prefix.
 
+    Args:
+        enchantment_type: The name of the enchantment (e.g., "Fire").
+
+    Returns:
+        A function that applies the enchantment to an item name.
+    """
     def wrapper(item_name: str) -> str:
         res = enchantment_type + " " + item_name
         return res
     return wrapper
 
 
-def memory_vault() -> Dict[str, Callable]:
-    saved_memories = {}
+def memory_vault() -> Dict[str, Callable[..., Any]]:
+    """
+    Creates a vault closure with methods to store and recall memories.
 
-    def store(key: str, value: Any):
+    Returns:
+        A dictionary containing 'store' and 'recall' functions.
+    """
+    saved_memories: Dict[str, Any] = {}
+
+    def store(key: str, value: Any) -> None:
         saved_memories[key] = value
 
     def recall(key: str) -> Any:

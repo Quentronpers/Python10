@@ -6,30 +6,66 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 09:21:01 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 10:27:33 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:29:35 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
-from typing import Callable, List
+from typing import Callable, List, Any, Tuple, Union
 
 
-def spell_combiner(spell1: Callable, spell2: Callable) -> Callable:
-    def wrapper(*args, **kwargs):
+def spell_combiner(spell1: Callable[..., Any],
+                   spell2: Callable[..., Any]) -> Callable[...,
+                                                           Tuple[Any, Any]]:
+    """
+    Combines two spells into one, returning their results as a tuple.
+
+    Args:
+        spell1: First spell function.
+        spell2: Second spell function.
+
+    Returns:
+        A wrapper function that executes both spells.
+    """
+    def wrapper(*args: Any, **kwargs: Any) -> Tuple[Any, Any]:
         res1 = spell1(*args, **kwargs)
         res2 = spell2(*args, **kwargs)
         return (res1, res2)
     return wrapper
 
 
-def power_amplifier(base_spell: Callable, multiplier: int) -> Callable:
-    def wrapper(*args, **kwargs):
+def power_amplifier(base_spell: Callable[..., int],
+                    multiplier: int) -> Callable[..., int]:
+    """
+    Amplifies the numeric result of a spell by a multiplier.
+
+    Args:
+        base_spell: A spell function returning an integer.
+        multiplier: The integer to multiply the result by.
+
+    Returns:
+        A wrapper function representing the amplified spell.
+    """
+    def wrapper(*args: Any, **kwargs: Any) -> int:
         amplified = base_spell(*args, **kwargs) * multiplier
         return amplified
     return wrapper
 
 
-def conditional_caster(condition: Callable, spell: Callable) -> Callable:
-    def wrapper(*args, **kwargs):
+def conditional_caster(condition: Callable[..., bool],
+                       spell: Callable[..., Any]) -> Callable[..., Union[Any,
+                                                                         str]]:
+    """
+    Casts a spell only if a specific condition is met.
+
+    Args:
+        condition: A function returning True if the spell can be cast.
+        spell: The spell function to execute.
+
+    Returns:
+        A wrapper function that may return the spell execution result or a
+        fizzle message.
+    """
+    def wrapper(*args: Any, **kwargs: Any) -> Union[Any, str]:
         if condition(*args, **kwargs):
             res = spell(*args, **kwargs)
             return res
@@ -38,8 +74,18 @@ def conditional_caster(condition: Callable, spell: Callable) -> Callable:
     return wrapper
 
 
-def spell_sequence(spells: List[Callable]) -> Callable:
-    def wrapper(*args, **kwargs):
+def spell_sequence(spells: List[Callable[..., Any]]) -> Callable[...,
+                                                                 List[Any]]:
+    """
+    Executes a sequence of spells in order.
+
+    Args:
+        spells: A list of spell functions.
+
+    Returns:
+        A wrapper function returning a list of results from all spells.
+    """
+    def wrapper(*args: Any, **kwargs: Any) -> List[Any]:
         res = []
         for spell in spells:
             res.append(spell(*args, **kwargs))

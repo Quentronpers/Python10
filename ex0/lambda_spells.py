@@ -6,30 +6,69 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 08:16:59 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 10:26:50 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:28:47 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
-from typing import List, Dict
+from typing import List, Dict, Any, Union
 
 
-def artifact_sorter(artifacts: List[Dict]) -> List[Dict]:
+def artifact_sorter(artifacts: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Sorts a list of artifacts by their power in descending order.
+
+    Args:
+        artifacts: A list of dictionaries representing artifacts.
+
+    Returns:
+        The sorted list of artifacts.
+    """
     sorted_artifacts = sorted(artifacts, key=lambda index: index["power"],
                               reverse=True)
     return sorted_artifacts
 
 
-def power_filter(mages: List[Dict], min_power: int) -> List[Dict]:
+def power_filter(mages: List[Dict[str, Any]],
+                 min_power: int) -> List[Dict[str, Any]]:
+    """
+    Filters a list of mages explicitly keeping only those with
+    power >= min_power.
+
+    Args:
+        mages: A list of dictionaries representing mages.
+        min_power: The minimum power required.
+
+    Returns:
+        A list of filtered mages.
+    """
     filtered_mages = list(filter(lambda m: m["power"] >= min_power, mages))
     return filtered_mages
 
 
 def spell_transformer(spells: List[str]) -> List[str]:
+    """
+    Transforms a list of spell names by adding asterisks around them.
+
+    Args:
+        spells: A list of spell names.
+
+    Returns:
+        A list of transformed spell names.
+    """
     mapped_spell = list(map(lambda n: "* " + n + " *", spells))
     return mapped_spell
 
 
-def mage_stats(mages: List[Dict]) -> Dict:
+def mage_stats(mages: List[Dict[str, Any]]) -> Dict[str, Union[int, float]]:
+    """
+    Calculates statistics (max, min, average power) for a group of mages.
+
+    Args:
+        mages: A list of mages.
+
+    Returns:
+        A dictionary containing the calculated statistics.
+    """
     max_power = max(map(lambda m: m["power"], mages))
     min_power = min(map(lambda m: m["power"], mages))
     total = sum(map(lambda m: m["power"], mages))

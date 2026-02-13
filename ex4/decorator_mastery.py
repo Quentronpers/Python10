@@ -6,17 +6,25 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 13:57:24 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:25:42 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/13 14:31:18 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 import functools
-from typing import Callable, Any
+from typing import Callable, Any, Union
 import time
 
 
-def spell_timer(func: Callable) -> Callable:
+def spell_timer(func: Callable[..., Any]) -> Callable[..., Any]:
+    """
+    Decorator that measures and prints the execution time of a spell.
 
+    Args:
+        func: The function to decorate.
+
+    Returns:
+        The wrapped function with timing logic.
+    """
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         print(f"Casting {func.__name__}...")
@@ -33,12 +41,22 @@ def spell_timer(func: Callable) -> Callable:
     return wrapper
 
 
-def power_validator(min_power: int) -> Callable:
+def power_validator(min_power: int
+                    ) -> Callable[[Callable[..., Any]],
+                                  Callable[..., Union[Any, str]]]:
+    """
+    Decorator that ensures a spell is cast with sufficient power.
 
-    def decorator(func: Callable) -> Callable:
+    Args:
+        min_power: The minimum power required.
+
+    Returns:
+        A decorator checking for power in args or kwargs.
+    """
+    def decorator(func: Callable[..., Any]) -> Callable[..., Union[Any, str]]:
 
         @functools.wraps(func)
-        def wrapper(*args: Any, **kwargs: Any) -> Any:
+        def wrapper(*args: Any, **kwargs: Any) -> Union[Any, str]:
             power_val = kwargs.get('power')
 
             if power_val is None:
@@ -58,12 +76,21 @@ def power_validator(min_power: int) -> Callable:
     return decorator
 
 
-def retry_spell(max_attempts: int) -> Callable:
+def retry_spell(max_attempts: int) -> Callable[[Callable[..., Any]],
+                                               Callable[..., Union[Any, str]]]:
+    """
+    Decorator that retries a spell multiple times if it raises an exception.
 
-    def decorator(func: Callable) -> Callable:
+    Args:
+        max_attempts: The maximum number of attempts allowed.
+
+    Returns:
+        A decorator with retry logic.
+    """
+    def decorator(func: Callable[..., Any]) -> Callable[..., Union[Any, str]]:
 
         @functools.wraps(func)
-        def wrapper(*args: Any, **kwargs: Any) -> Any:
+        def wrapper(*args: Any, **kwargs: Any) -> Union[Any, str]:
 
             for attempt in range(1, max_attempts + 1):
                 try:
@@ -76,6 +103,7 @@ def retry_spell(max_attempts: int) -> Callable:
                     else:
                         return ("Spell casting failed after "
                                 f"{max_attempts} attempts")
+            return "Unexpected error"
 
         return wrapper
 
@@ -83,9 +111,21 @@ def retry_spell(max_attempts: int) -> Callable:
 
 
 class MageGuild:
+    """
+    Represents a guild utilizing magic helper methods.
+    """
 
     @staticmethod
     def validate_mage_name(name: str) -> bool:
+        """
+        Validates if a name is acceptable for a mage.
+
+        Args:
+            name: The name to validate.
+
+        Returns:
+            True if the name is valid, False otherwise.
+        """
         if len(name) < 3:
             return False
 
@@ -93,6 +133,16 @@ class MageGuild:
 
     @power_validator(min_power=10)
     def cast_spell(self, spell_name: str, power: int) -> str:
+        """
+        Casts a spell with a specific power level.
+
+        Args:
+            spell_name: The name of the spell.
+            power: The power of the spell.
+
+        Returns:
+            A success message.
+        """
         return f"Successfully cast {spell_name} with {power} power"
 
 
