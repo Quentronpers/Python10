@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 09:21:01 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:29:35 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/13 11:27:15 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -93,7 +93,7 @@ def spell_sequence(spells: List[Callable[..., Any]]) -> Callable[...,
     return wrapper
 
 
-def main():
+def main() -> None:
     print("\nTesting spell combiner...")
     def feu(target: str) -> str: return f"Fireball hits {target}"
     def heal(target: str) -> str: return f"Heal {target}"

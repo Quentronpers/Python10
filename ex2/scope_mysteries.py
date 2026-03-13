@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 10:27:57 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:28:15 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/13 11:27:22 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -84,7 +84,7 @@ def memory_vault() -> Dict[str, Callable[..., Any]]:
     return {"store": store, "recall": recall}
 
 
-def main():
+def main() -> None:
     print("\nTesting mage counter...")
     counter = mage_counter()
     print(f"Call 1: {counter()}")

@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 13:57:24 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:32:46 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/13 11:28:53 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -146,11 +146,11 @@ class MageGuild:
         return f"Successfully cast {spell_name} with {power} power"
 
 
-def main():
+def main() -> None:
     print("Testing spell timer...")
 
     @spell_timer
-    def fireball():
+    def fireball() -> str:
         time.sleep(0.1)
         return "Fireball cast!"
 
@@ -160,7 +160,7 @@ def main():
     print("\nTesting power validator...")
 
     @power_validator(min_power=50)
-    def launch_missile(power: int):
+    def launch_missile(power: int) -> str:
         return f"Missile launched with {power}!"
 
     print(f"Test 40: {launch_missile(40)}")
@@ -169,7 +169,7 @@ def main():
     print("\nTesting retry spell...")
 
     @retry_spell(max_attempts=3)
-    def broken_spell():
+    def broken_spell() -> None:
         raise ValueError("Magic fizzle")
 
     print(broken_spell())

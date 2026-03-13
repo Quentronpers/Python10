@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 11:44:23 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:30:08 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/13 11:27:28 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -111,7 +111,7 @@ def spell_dispatcher() -> Callable[[Any], str]:
     return cast
 
 
-def main():
+def main() -> None:
     print("\nTesting spell reducer...")
     spells_power = [40, 30, 20, 10]
 

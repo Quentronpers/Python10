@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 08:16:59 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/13 14:28:47 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/13 11:27:01 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -77,7 +77,7 @@ def mage_stats(mages: List[Dict[str, Any]]) -> Dict[str, Union[int, float]]:
             "avg_power": avg_power}
 
 
-def main():
+def main() -> None:
 
     artifacts = [
         {"name": "Crystal Orb", "power": 85, "type": "tool"},
