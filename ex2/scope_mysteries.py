@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/13 10:27:57 by qdecross        #+#    #+#               #
-#  Updated: 2026/03/13 11:27:22 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/16 08:39:00 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -95,10 +95,10 @@ def main() -> None:
     print(f"\nNew counter call 1: {counter_b()}")
 
     print("\nTesting spell accumulator...")
-    counter = spell_accumulator(10)
-    print(f"Call 1: {counter(10)}")
-    print(f"Call 2: {counter(20)}")
-    print(f"Call 3: {counter(30)}")
+    accumulator = spell_accumulator(10)
+    print(f"Call 1: {accumulator(10)}")
+    print(f"Call 2: {accumulator(20)}")
+    print(f"Call 3: {accumulator(30)}")
 
     print("\nTesting enchantment factory...")
     fire = enchantment_factory("Flaming")
